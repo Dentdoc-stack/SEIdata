@@ -81,12 +81,20 @@ export const filterCenters = (category: FilterCategory): Center[] => {
 
 export const buildDistrictAggregates = (category: FilterCategory): DistrictAggregate[] => {
   const scopedCenters = filterCenters(category);
+  // Always need all-category centers for breakdown counts
+  const allCenters = centers;
 
   return districts
     .map((district) => {
       const districtCenters = scopedCenters.filter((center) => center.districtId === district.id);
+      const allDistrictCenters = allCenters.filter((center) => center.districtId === district.id);
+
       const boysCount = districtCenters.reduce((sum, center) => sum + center.boysCount, 0);
       const girlsCount = districtCenters.reduce((sum, center) => sum + center.girlsCount, 0);
+
+      const ddCenters = allDistrictCenters.filter((c) => c.category === "DD");
+      const mrCenters = allDistrictCenters.filter((c) => c.category === "MR_PH");
+      const viCenters = allDistrictCenters.filter((c) => c.category === "VI");
 
       return {
         districtId: district.id,
@@ -96,7 +104,13 @@ export const buildDistrictAggregates = (category: FilterCategory): DistrictAggre
         boysCount,
         girlsCount,
         totalCount: boysCount + girlsCount,
-        centerCount: districtCenters.length
+        centerCount: districtCenters.length,
+        ddCount: ddCenters.reduce((s, c) => s + c.boysCount + c.girlsCount, 0),
+        mrCount: mrCenters.reduce((s, c) => s + c.boysCount + c.girlsCount, 0),
+        viCount: viCenters.reduce((s, c) => s + c.boysCount + c.girlsCount, 0),
+        ddCenterCount: ddCenters.length,
+        mrCenterCount: mrCenters.length,
+        viCenterCount: viCenters.length
       };
     })
     .sort((a, b) => b.totalCount - a.totalCount || a.districtName.localeCompare(b.districtName));
@@ -121,7 +135,7 @@ export const categoryLabels: Record<FilterCategory, string> = {
 };
 
 export const centerCategoryPalette: Record<CenterCategory, string> = {
-  DD: "#0ea5e9",
+  DD: "#14b8a6",
   MR_PH: "#f59e0b",
-  VI: "#10b981"
+  VI: "#ef4444"
 };

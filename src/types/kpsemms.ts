@@ -32,6 +32,12 @@ export interface DistrictAggregate {
   girlsCount: number;
   totalCount: number;
   centerCount: number;
+  ddCount: number;
+  mrCount: number;
+  viCount: number;
+  ddCenterCount: number;
+  mrCenterCount: number;
+  viCenterCount: number;
 }
 
 export interface DashboardPayload {

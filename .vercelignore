@@ -1,0 +1,7 @@
+node_modules
+.next
+scripts
+*.xlsx
+*.csv
+KP_Special_Education_Map_1.html
+prd.md

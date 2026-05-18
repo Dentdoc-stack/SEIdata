@@ -21,6 +21,9 @@
     "url": "https://github.com/Dentdoc-stack/SEIdata/issues"
   },
   "homepage": "https://github.com/Dentdoc-stack/SEIdata#readme",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "leaflet": "^1.9.4",
     "next": "^16.2.6",
